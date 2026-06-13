@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meher - Fresh Grocery & Essentials</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#1A1A1A',
+              green: '#0C831F', // Grocery Green
+              lightGreen: '#E6F3E9',
+              yellow: '#FFC200',
+              red: '#DC2626',
+            }
+          },
+          borderRadius: {
+            '4xl': '2.5rem',
+          },
+          boxShadow: {
+            'soft': '0 4px 20px rgb(0,0,0,0.05)',
+            'hover': '0 10px 25px rgb(0,0,0,0.08)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .hover-scale {
+      transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .hover-scale:hover {
+      transform: scale(1.03);
+    }
+
+    #mobile-menu {
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .menu-open {
+      overflow: hidden;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-900 font-sans antialiased">
+
+  <!-- COMPONENT: NAVBAR -->
+  <nav class="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm">
+    <!-- Top Banner -->
+    <div class="bg-brand-green text-white text-[10px] md:text-xs py-1.5 text-center font-bold tracking-wide">
+      ⚡ Delivery in 15 Minutes | 🥦 Freshness Guaranteed
+    </div>
+
+    <div class="container mx-auto px-4 md:px-6 py-3 flex items-center justify-between gap-4">
+      <!-- Logo & Location -->
+      <div class="flex items-center gap-4 md:gap-8">
+        <a href="#" class="text-2xl font-extrabold tracking-tighter text-brand-green">Meher.</a>
+
+        <!-- Location -->
+        <button
+          class="hidden md:flex items-center gap-2 text-sm font-bold bg-gray-100 px-3 py-1.5 rounded-lg hover:bg-gray-200 transition text-gray-800">
+          <i data-lucide="map-pin" class="w-4 h-4 text-brand-green"></i>
+          <div class="flex flex-col items-start leading-none">
+            <span class="text-[10px] text-gray-500 font-bold uppercase">Delivering to</span>
+            <span class="truncate max-w-[150px]">Civil Lines, Jaipur</span>
+          </div>
+          <i data-lucide="chevron-down" class="w-3 h-3 text-gray-500 ml-1"></i>
+        </button>
+      </div>
+
+      <!-- Search -->
+      <div class="hidden md:flex flex-1 max-w-2xl mx-4">
+        <div class="relative w-full">
+          <input type="text" placeholder="Search for 'Milk', 'Vegetables', 'Atta'..."
+            class="w-full bg-gray-100 border border-transparent rounded-lg py-2.5 pl-10 pr-4 text-sm focus:outline-none focus:bg-white focus:border-brand-green focus:ring-1 focus:ring-brand-green transition shadow-inner">
+          <i data-lucide="search" class="absolute left-3.5 top-2.5 w-4 h-4 text-gray-400"></i>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center space-x-4">
+        <button class="hidden md:block font-bold text-sm text-gray-700 hover:text-brand-green">Login</button>
+        <button
+          class="bg-brand-green text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-green-700 transition shadow-lg shadow-green-100">
+          <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+          <span class="hidden md:inline">My Cart</span>
+          <span class="bg-white text-brand-green text-[10px] px-1.5 rounded-full">0</span>
+        </button>
+        <button id="menu-btn" class="md:hidden text-gray-700"><i data-lucide="menu" class="w-6 h-6"></i></button>
+      </div>
+    </div>
+
+    <!-- Mobile Search -->
+    <div class="md:hidden px-4 pb-3">
+      <div class="relative w-full">
+        <input type="text" placeholder="Search 'Milk', 'Bread'..."
+          class="w-full bg-gray-100 border-none rounded-lg py-2 pl-9 pr-4 text-sm focus:ring-1 focus:ring-brand-green">
+        <i data-lucide="search" class="absolute left-3 top-2.5 w-4 h-4 text-gray-400"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div id="mobile-menu"
+    class="fixed inset-0 z-40 bg-white transform translate-x-full md:hidden flex flex-col pt-20 px-6 space-y-4 h-screen">
+    <div class="bg-brand-lightGreen p-4 rounded-xl flex items-center gap-3">
+      <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-brand-green"><i
+          data-lucide="user" class="w-5 h-5"></i></div>
+      <div>
+        <p class="font-bold text-gray-900">Guest User</p>
+        <p class="text-xs text-brand-green font-bold">Login to view orders</p>
+      </div>
+    </div>
+    <a href="#" class="text-lg font-semibold text-gray-700 py-2 border-b border-gray-100">Order History</a>
+    <a href="#" class="text-lg font-semibold text-gray-700 py-2 border-b border-gray-100">Address Book</a>
+    <a href="#" class="text-lg font-semibold text-gray-700 py-2 border-b border-gray-100">Customer Support</a>
+  </div>
+
+  <main class="container mx-auto px-4 md:px-6 py-6 space-y-10">
+
+    <!-- HERO BANNER -->
+    <section class="rounded-2xl overflow-hidden relative bg-gradient-to-r from-[#FFF6E5] to-[#E5F7FF] md:h-[280px]">
+      <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+      <div class="grid grid-cols-2 h-full items-center relative z-10">
+        <div class="p-6 md:p-12">
+          <span
+            class="bg-brand-green/10 text-brand-green text-[10px] md:text-xs font-bold px-2 py-1 rounded mb-2 inline-block">FRESH
+            MARKET</span>
+          <h1 class="text-2xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-2">Grocery Delivered <br> in
+            <span class="text-brand-green">Minutes</span></h1>
+          <p class="text-gray-600 text-xs md:text-base mb-6">Fresh Vegetables, Daily Essentials & More.</p>
+          <button
+            class="bg-brand-green text-white px-6 py-2.5 rounded-lg text-sm font-bold shadow-lg hover:bg-green-700 transition">Shop
+            Now</button>
+        </div>
+        <div class="h-full flex items-end justify-end pr-4 md:pr-12 pb-4">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=600"
+            class="h-40 md:h-64 object-contain drop-shadow-2xl" alt="Grocery Bag">
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORY: GROCERY & ESSENTIALS -->
+    <section>
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl md:text-2xl font-extrabold text-gray-900">Grocery & Essentials</h2>
+        <a href="#" class="text-brand-green text-sm font-bold">See All</a>
+      </div>
+      <div class="grid grid-cols-3 md:grid-cols-6 gap-3 md:gap-4">
+        <!-- Veg & Fruits -->
+        <div
+          class="bg-white p-3 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition text-center group cursor-pointer">
+          <div
+            class="bg-green-50 w-full aspect-square rounded-lg mb-2 overflow-hidden flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=200&auto=format&fit=crop&q=80"
+              class="w-full h-full object-cover group-hover:scale-110 transition">
+          </div>
+          <p class="text-xs md:text-sm font-bold text-gray-800 leading-tight">Veg & Fruits</p>
+        </div>
+        <!-- Dairy -->
+        <div
+          class="bg-white p-3 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition text-center group cursor-pointer">
+          <div class="bg-blue-50 w-full aspect-square rounded-lg mb-2 overflow-hidden flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=200&auto=format&fit=crop&q=80"
+              class="w-full h-full object-cover group-hover:scale-110 transition">
+          </div>
+          <p class="text-xs md:text-sm font-bold text-gray-800 leading-tight">Dairy, Bread & Eggs</p>
+        </div>
+        <!-- Tea/Coffee -->
+        <div
+          class="bg-white p-3 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition text-center group cursor-pointer">
+          <div
+            class="bg-orange-50 w-full aspect-square rounded-lg mb-2 overflow-hidden flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?w=200&auto=format&fit=crop&q=80"
+              class="w-full h-full object-cover group-hover:scale-110 transition">
+          </div>
+          <p class="text-xs md:text-sm font-bold text-gray-800 leading-tight">Tea & Coffee</p>
+        </div>
+        <!-- Instant Food -->
+        <div
+          class="bg-white p-3 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition text-center group cursor-pointer">
+          <div class="bg-red-50 w-full aspect-square rounded-lg mb-2 overflow-hidden flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1599490659213-e2b9527bd087?w=200&auto=format&fit=crop&q=80"
+              class="w-full h-full object-cover group-hover:scale-110 transition">
+          </div>
+          <p class="text-xs md:text-sm font-bold text-gray-800 leading-tight">Instant & Frozen</p>
+        </div>
+        <!-- Bakery -->
+        <div
+          class="bg-white p-3 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition text-center group cursor-pointer">
+          <div
+            class="bg-yellow-50 w-full aspect-square rounded-lg mb-2 overflow-hidden flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=200&auto=format&fit=crop&q=80"
+              class="w-full h-full object-cover group-hover:scale-110 transition">
+          </div>
+          <p class="text-xs md:text-sm font-bold text-gray-800 leading-tight">Bakery & Biscuits</p>
+        </div>
+        <!-- Sweet Tooth -->
+        <div
+          class="bg-white p-3 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition text-center group cursor-pointer">
+          <div class="bg-pink-50 w-full aspect-square rounded-lg mb-2 overflow-hidden flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1582176604856-e822b3e34b92?w=200&auto=format&fit=crop&q=80"
+              class="w-full h-full object-cover group-hover:scale-110 transition">
+          </div>
+          <p class="text-xs md:text-sm font-bold text-gray-800 leading-tight">Sweet Tooth</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNER: HOUSEHOLD ESSENTIALS -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div
+        class="bg-purple-100 rounded-2xl p-6 flex items-center justify-between relative overflow-hidden group cursor-pointer">
+        <div class="z-10">
+          <h3 class="font-extrabold text-xl text-purple-900">Cleaning <br> Supplies</h3>
+          <p class="text-purple-700 text-sm mb-3">Up to 40% Off</p>
+          <button class="bg-white text-purple-900 text-xs font-bold px-4 py-2 rounded-full shadow-sm">Shop Now</button>
+        </div>
+        <img src="https://images.unsplash.com/photo-1585421514738-01798e348b17?w=300&auto=format&fit=crop&q=80"
+          class="absolute right-0 bottom-0 h-32 object-contain group-hover:scale-105 transition">
+      </div>
+      <div
+        class="bg-pink-100 rounded-2xl p-6 flex items-center justify-between relative overflow-hidden group cursor-pointer">
+        <div class="z-10">
+          <h3 class="font-extrabold text-xl text-pink-900">Beauty & <br> Skincare</h3>
+          <p class="text-pink-700 text-sm mb-3">Top Brands</p>
+          <button class="bg-white text-pink-900 text-xs font-bold px-4 py-2 rounded-full shadow-sm">Explore</button>
+        </div>
+        <img src="https://images.unsplash.com/photo-1596462502278-27bfdd403348?w=300&auto=format&fit=crop&q=80"
+          class="absolute -right-4 bottom-0 h-32 object-contain group-hover:scale-105 transition">
+      </div>
+    </section>
+
+    <!-- CATEGORY: FRESH & PROTEIN -->
+    <section>
+      <h2 class="text-xl md:text-2xl font-extrabold text-gray-900 mb-4">Fresh & Protein</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <!-- Chicken -->
+        <div
+          class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg transition cursor-pointer flex items-center gap-4">
+          <img src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=100&auto=format&fit=crop&q=80"
+            class="w-16 h-16 rounded-lg object-cover">
+          <div>
+            <h3 class="font-bold text-gray-900">Chicken</h3>
+            <p class="text-xs text-gray-500">Fresh Cuts</p>
+          </div>
+        </div>
+        <!-- Meat -->
+        <div
+          class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg transition cursor-pointer flex items-center gap-4">
+          <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=100&auto=format&fit=crop&q=80"
+            class="w-16 h-16 rounded-lg object-cover">
+          <div>
+            <h3 class="font-bold text-gray-900">Meat</h3>
+            <p class="text-xs text-gray-500">Mutton & More</p>
+          </div>
+        </div>
+        <!-- Fish -->
+        <div
+          class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg transition cursor-pointer flex items-center gap-4">
+          <img src="https://images.unsplash.com/photo-1615141982880-1313d41820ce?w=100&auto=format&fit=crop&q=80"
+            class="w-16 h-16 rounded-lg object-cover">
+          <div>
+            <h3 class="font-bold text-gray-900">Fish & Seafood</h3>
+            <p class="text-xs text-gray-500">Fresh Catch</p>
+          </div>
+        </div>
+        <!-- Eggs -->
+        <div
+          class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg transition cursor-pointer flex items-center gap-4">
+          <img src="https://images.unsplash.com/photo-1590412200988-a436970781fa?w=100&auto=format&fit=crop&q=80"
+            class="w-16 h-16 rounded-lg object-cover">
+          <div>
+            <h3 class="font-bold text-gray-900">Eggs</h3>
+            <p class="text-xs text-gray-500">Pack of 6/12</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORY: PERSONAL CARE & HOUSEHOLD -->
+    <section>
+      <h2 class="text-xl md:text-2xl font-extrabold text-gray-900 mb-4">Personal Care & Household</h2>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <div
+          class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm text-center hover:bg-gray-50 cursor-pointer">
+          <img src="https://cdn-icons-png.flaticon.com/512/3163/3163158.png" class="w-12 h-12 mx-auto mb-3"
+            alt="Beauty">
+          <h3 class="font-bold text-gray-900">Beauty & Cosmetics</h3>
+          <p class="text-xs text-gray-500">Makeup, Skin, Hair</p>
+        </div>
+        <div
+          class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm text-center hover:bg-gray-50 cursor-pointer">
+          <img src="https://cdn-icons-png.flaticon.com/512/2622/2622112.png" class="w-12 h-12 mx-auto mb-3"
+            alt="Household">
+          <h3 class="font-bold text-gray-900">Household Essentials</h3>
+          <p class="text-xs text-gray-500">Detergents, Cleaners</p>
+        </div>
+        <div
+          class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm text-center hover:bg-gray-50 cursor-pointer">
+          <img src="https://cdn-icons-png.flaticon.com/512/3050/3050212.png" class="w-12 h-12 mx-auto mb-3" alt="Baby">
+          <h3 class="font-bold text-gray-900">Baby Care</h3>
+          <p class="text-xs text-gray-500">Diapers, Food</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORY: PET CARE & OTHERS -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Pet Care -->
+      <div class="bg-orange-50 rounded-2xl p-6 border border-orange-100">
+        <div class="flex justify-between items-start mb-4">
+          <h2 class="text-xl font-extrabold text-gray-900">Pet Care</h2>
+          <i data-lucide="dog" class="w-6 h-6 text-orange-600"></i>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-white p-3 rounded-xl shadow-sm cursor-pointer">
+            <p class="font-bold text-sm">Pet Food</p>
+            <p class="text-xs text-gray-500">Dog & Cat Treats</p>
+          </div>
+          <div class="bg-white p-3 rounded-xl shadow-sm cursor-pointer">
+            <p class="font-bold text-sm">Accessories</p>
+            <p class="text-xs text-gray-500">Toys, Collars</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Others -->
+      <div class="bg-blue-50 rounded-2xl p-6 border border-blue-100">
+        <div class="flex justify-between items-start mb-4">
+          <h2 class="text-xl font-extrabold text-gray-900">Others</h2>
+          <i data-lucide="package-plus" class="w-6 h-6 text-blue-600"></i>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-white p-3 rounded-xl shadow-sm cursor-pointer">
+            <p class="font-bold text-sm">Magazines & Books</p>
+            <p class="text-xs text-gray-500">Current Affairs</p>
+          </div>
+          <div class="bg-white p-3 rounded-xl shadow-sm cursor-pointer">
+            <p class="font-bold text-sm">Electronics</p>
+            <p class="text-xs text-gray-500">Headsets, Chargers</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEST PRICE STAPLES (TIER-2 FOCUS) -->
+    <section>
+      <div class="flex justify-between items-end mb-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-gray-900">Daily Best Prices</h2>
+          <p class="text-xs text-gray-500">Lowest prices on Atta, Rice, Oil & more</p>
+        </div>
+      </div>
+      <div class="flex gap-4 overflow-x-auto hide-scrollbar pb-4">
+        <!-- Product 1 -->
+        <div class="min-w-[160px] bg-white border border-gray-100 rounded-xl p-3 relative group">
+          <div class="absolute top-2 left-2 bg-brand-green text-white text-[10px] font-bold px-1.5 py-0.5 rounded">15%
+            OFF</div>
+          <div class="h-32 flex items-center justify-center mb-2">
+            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=200&auto=format&fit=crop&q=80"
+              class="h-28 object-contain">
+          </div>
+          <h3 class="font-bold text-gray-900 text-sm truncate">Aashirvaad Atta</h3>
+          <p class="text-xs text-gray-500 mb-2">10kg Pack</p>
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm">₹450</span>
+            <button
+              class="text-brand-green font-bold text-xs border border-brand-green px-3 py-1 rounded hover:bg-brand-green hover:text-white transition">ADD</button>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="min-w-[160px] bg-white border border-gray-100 rounded-xl p-3 relative group">
+          <div class="h-32 flex items-center justify-center mb-2">
+            <img src="https://images.unsplash.com/photo-1620917670397-a333b79d8892?w=200&auto=format&fit=crop&q=80"
+              class="h-28 object-contain">
+          </div>
+          <h3 class="font-bold text-gray-900 text-sm truncate">Sunflower Oil</h3>
+          <p class="text-xs text-gray-500 mb-2">1L Pouch</p>
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm">₹145</span>
+            <button
+              class="text-brand-green font-bold text-xs border border-brand-green px-3 py-1 rounded hover:bg-brand-green hover:text-white transition">ADD</button>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="min-w-[160px] bg-white border border-gray-100 rounded-xl p-3 relative group">
+          <div class="h-32 flex items-center justify-center mb-2">
+            <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=200&auto=format&fit=crop&q=80"
+              class="h-28 object-contain">
+          </div>
+          <h3 class="font-bold text-gray-900 text-sm truncate">Basmati Rice</h3>
+          <p class="text-xs text-gray-500 mb-2">5kg Bag</p>
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm">₹560</span>
+            <button
+              class="text-brand-green font-bold text-xs border border-brand-green px-3 py-1 rounded hover:bg-brand-green hover:text-white transition">ADD</button>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="min-w-[160px] bg-white border border-gray-100 rounded-xl p-3 relative group">
+          <div class="h-32 flex items-center justify-center mb-2">
+            <img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=200&auto=format&fit=crop&q=80"
+              class="h-28 object-contain">
+          </div>
+          <h3 class="font-bold text-gray-900 text-sm truncate">Tata Salt</h3>
+          <p class="text-xs text-gray-500 mb-2">1kg Pack</p>
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm">₹28</span>
+            <button
+              class="text-brand-green font-bold text-xs border border-brand-green px-3 py-1 rounded hover:bg-brand-green hover:text-white transition">ADD</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-gray-200 mt-12 py-10 pb-24 md:pb-10">
+    <div class="container mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div>
+          <h4 class="font-bold text-gray-900 mb-4">Categories</h4>
+          <ul class="text-sm text-gray-500 space-y-2">
+            <li>Vegetables & Fruits</li>
+            <li>Dairy & Breakfast</li>
+            <li>Munchies</li>
+            <li>Cold Drinks & Juices</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-gray-900 mb-4">Company</h4>
+          <ul class="text-sm text-gray-500 space-y-2">
+            <li>About Meher</li>
+            <li>Careers</li>
+            <li>Partner with us</li>
+            <li>Privacy Policy</li>
+          </ul>
+        </div>
+        <div class="col-span-2 md:col-span-2">
+          <h4 class="font-bold text-gray-900 mb-4">Get the App</h4>
+          <div class="flex gap-2">
+            <button class="bg-black text-white px-4 py-2 rounded-lg text-xs flex items-center gap-2">
+              <i data-lucide="apple" class="w-5 h-5"></i> App Store
+            </button>
+            <button class="bg-black text-white px-4 py-2 rounded-lg text-xs flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5"></i> Google Play
+            </button>
+          </div>
+          <p class="text-xs text-gray-400 mt-4">© 2026 Meher Commerce. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-gray-200 py-3 px-6 flex justify-between z-50">
+    <button class="flex flex-col items-center text-brand-green">
+      <i data-lucide="home" class="w-6 h-6"></i>
+      <span class="text-[10px] font-bold mt-1">Home</span>
+    </button>
+    <button class="flex flex-col items-center text-gray-400 hover:text-brand-green">
+      <i data-lucide="grid" class="w-6 h-6"></i>
+      <span class="text-[10px] font-bold mt-1">Categories</span>
+    </button>
+    <button class="flex flex-col items-center text-gray-400 hover:text-brand-green">
+      <i data-lucide="search" class="w-6 h-6"></i>
+      <span class="text-[10px] font-bold mt-1">Search</span>
+    </button>
+    <button class="flex flex-col items-center text-gray-400 hover:text-brand-green relative">
+      <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+      <span class="text-[10px] font-bold mt-1">Cart</span>
+      <span class="absolute -top-1 right-0 bg-brand-red text-white text-[8px] px-1 rounded-full">0</span>
+    </button>
+  </div>
+
+  <script>
+    lucide.createIcons();
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const body = document.body;
+    let isMenuOpen = false;
+
+    menuBtn.addEventListener('click', () => {
+      isMenuOpen = !isMenuOpen;
+      if (isMenuOpen) {
+        mobileMenu.classList.remove('translate-x-full');
+        body.classList.add('menu-open');
+      } else {
+        mobileMenu.classList.add('translate-x-full');
+        body.classList.remove('menu-open');
+      }
+    });
+
+    mobileMenu.addEventListener('click', () => {
+      isMenuOpen = false;
+      mobileMenu.classList.add('translate-x-full');
+      body.classList.remove('menu-open');
+    });
+  </script>
+</body>
+
+</html>
